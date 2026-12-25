@@ -61,6 +61,7 @@ module.exports = async function handler(req, res) {
       genre,
       runtime,
       overview: d.overview || chosen.overview || '',
+      tmdbRating: typeof d.vote_average === 'number' ? Number(d.vote_average.toFixed(1)) : '',
       poster: d.poster_path ? `https://image.tmdb.org/t/p/w500${d.poster_path}` : '',
       matchTitle: title,
       matchedExactly: !!exact,
