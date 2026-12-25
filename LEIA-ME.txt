@@ -1,0 +1,16 @@
+MY CINEMA 2.0
+
+Como usar:
+1. Extraia o ZIP.
+2. Abra index.html no Chrome, Firefox ou Edge.
+3. Clique em qualquer título para editar a ficha.
+4. Para adicionar capas, cole a URL direta de uma imagem no campo "URL da capa".
+5. Use "Exportar backup" para guardar suas alterações em um arquivo JSON.
+6. Para recuperar seus dados, use "Importar backup".
+
+A versão inclui os 198 títulos recebidos (167 filmes e 31 séries), separados por tipo.
+Os títulos começam com status "Assistido". Os dados editados ficam salvos no armazenamento local
+do navegador/dispositivo. O backup JSON é recomendado para preservar e transferir as alterações.
+
+Nota: pôsteres, sinopses, anos, gêneros e durações não foram preenchidos automaticamente;
+podem ser incluídos individualmente na ficha de cada título.
