@@ -74,7 +74,7 @@ function openDetail(id){
   <div><div class="eyebrow">${x.type==='movie'?'Filme':'Série'} · ${esc(x.status||'Assistido')}</div>
    <h2>${esc(x.title)}</h2>
    <div class="detailmeta">${esc(x.year||'Ano não informado')}${x.genre?' · '+esc(x.genre):''}${x.runtime?' · '+esc(x.runtime):''}</div>
-   <p>${esc(x.overview||'Sinopse não disponível. Você pode preencher ou atualizar os dados da ficha.')}</p>
+   <p>${esc(x.overview||'Sinopse não disponível. Você pode preencher ou atualizar os dados da ficha.')}</p><div class="detailmeta">${x.tmdbRating!==''&&x.tmdbRating!==undefined?'★ Nota TMDB: '+Number(x.tmdbRating).toFixed(1)+'/10':'Nota TMDB não disponível'} · ${x.watchedAt?'Assistido em '+new Date(x.watchedAt+'T12:00:00').toLocaleDateString('pt-BR'):'Data de exibição não registrada'}</div>${x.review?'<div class="review-text"><b>Meu comentário</b><br>'+esc(x.review)+'</div>':''}
    <div class="ratingbox"><h3>SUA AVALIAÇÃO</h3>
     <div class="stars">${Array.from({length:10},(_,i)=>{let n=i+1;return `<button class="starbtn ${score>=n?'active':''}" data-rate="${n}" title="Avaliar com ${n} de 10">★</button>`}).join('')}</div>
     <div class="ratingvalue">${x.rating!==''? `Sua nota: <strong>${esc(x.rating)}/10</strong>`:'Ainda não avaliado'}</div>
@@ -89,7 +89,7 @@ function openDetail(id){
  $('#editDetail').onclick=()=>openEditor(id);
  $('#closeDetail').onclick=()=>$('#modal').classList.remove('show');
 }
-function openEditor(id){editing=id;let x=id?db.find(a=>a.id===id):{title:'',type:'movie',status:'Assistido',year:'',genre:'',runtime:'',poster:'',overview:'',rating:'',favorite:false};
+function openEditor(id){editing=id;let x=id?db.find(a=>a.id===id):{title:'',type:'movie',status:'Assistido',year:'',genre:'',runtime:'',poster:'',overview:'',rating:'',favorite:false,review:'',watchedAt:'',tmdbRating:''};
 $('#content').innerHTML=`<div class="eyebrow">${id?'Ficha do título':'Novo título'}</div><h2>${id?esc(x.title):'Adicionar ao catálogo'}</h2><p class="muted">Preencha ou atualize as informações. A capa pode ser adicionada por um link de imagem (URL).</p><div class="formgrid">
 <label class="wide">Nome<input id="eTitle" value="${esc(x.title)}" placeholder="Nome do filme ou série"></label>
 <label>Tipo<select id="eType"><option value="movie" ${x.type==='movie'?'selected':''}>Filme</option><option value="series" ${x.type==='series'?'selected':''}>Série</option></select></label>
@@ -97,9 +97,9 @@ $('#content').innerHTML=`<div class="eyebrow">${id?'Ficha do título':'Novo tít
 <label>Ano de lançamento<input id="eYear" value="${esc(x.year)}" placeholder="Ex.: 2023"></label><label>Gênero<input id="eGenre" value="${esc(x.genre)}" placeholder="Drama, Suspense..."></label>
 <label>Duração / episódios<input id="eRuntime" value="${esc(x.runtime)}" placeholder="2h 05min ou 8 episódios"></label><label>Minha nota (0 a 10)<input id="eRating" type="number" min="0" max="10" step=".5" value="${esc(x.rating)}" placeholder="Ex.: 9"></label>
 <label class="wide">URL da capa<input id="ePoster" value="${esc(x.poster)}" placeholder="Cole o endereço direto de uma imagem"></label>
-<label class="wide">Sinopse<textarea id="eOverview" placeholder="Escreva uma sinopse...">${esc(x.overview)}</textarea></label></div><div class="actions"><button class="btn gold" id="save">Salvar</button><button class="btn" id="cancel">Cancelar</button>${id?'<button class="btn danger" id="delete">Excluir título</button>':''}</div>`;
+<label class="wide">Sinopse<textarea id="eOverview" placeholder="Escreva uma sinopse...">${esc(x.overview)}</textarea></label><label>Data em que assistiu<input id="eWatchedAt" type="date" value="${esc(x.watchedAt||'')}"></label><label class="wide">Meu comentário / resenha<textarea id="eReview" placeholder="O que achou deste filme ou série?">${esc(x.review||'')}</textarea></label></div><div class="actions"><button class="btn gold" id="save">Salvar</button><button class="btn" id="cancel">Cancelar</button>${id?'<button class="btn danger" id="delete">Excluir título</button>':''}</div>`;
 $('#modal').classList.add('show');
-$('#save').onclick=()=>{let title=$('#eTitle').value.trim();if(!title){toast('Informe o nome do título.');return}let obj={title,type:$('#eType').value,status:$('#eStatus').value,year:$('#eYear').value.trim(),genre:$('#eGenre').value.trim(),runtime:$('#eRuntime').value.trim(),rating:$('#eRating').value,poster:$('#ePoster').value.trim(),overview:$('#eOverview').value.trim()};if(id)Object.assign(x,obj);else db.push({id:'custom-'+Date.now(),...obj,favorite:false});persist();$('#modal').classList.remove('show');render();toast('Catálogo atualizado!')};
+$('#save').onclick=()=>{let title=$('#eTitle').value.trim();if(!title){toast('Informe o nome do título.');return}let obj={title,type:$('#eType').value,status:$('#eStatus').value,year:$('#eYear').value.trim(),genre:$('#eGenre').value.trim(),runtime:$('#eRuntime').value.trim(),rating:$('#eRating').value,poster:$('#ePoster').value.trim(),overview:$('#eOverview').value.trim(),watchedAt:$('#eWatchedAt').value,review:$('#eReview').value.trim()};if(id)Object.assign(x,obj);else db.push({id:'custom-'+Date.now(),...obj,favorite:false});persist();$('#modal').classList.remove('show');render();toast('Catálogo atualizado!')};
 $('#cancel').onclick=()=>$('#modal').classList.remove('show');
 if(id)$('#delete').onclick=()=>{if(confirm('Excluir este título do catálogo?')){db=db.filter(a=>a.id!==id);persist();$('#modal').classList.remove('show');render();toast('Título removido.')}};
 }
@@ -113,7 +113,7 @@ $('#importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new Fil
 
 async function syncTmdb(){
  const button=$('#syncTmdb'), status=$('#syncStatus');
- const targets=db.filter(x=>!x.poster||!x.year||!x.genre||!x.runtime||!x.overview);
+ const targets=db.filter(x=>!x.poster||!x.year||!x.genre||!x.runtime||!x.overview||x.tmdbRating===''||x.tmdbRating===undefined);
  if(!targets.length){toast('Seu catálogo já está preenchido!');return}
  button.disabled=true; button.textContent='⏳ Consultando TMDB...';
  let done=0,missed=0,approx=0;
@@ -129,6 +129,7 @@ async function syncTmdb(){
    if(!item.runtime&&data.runtime)item.runtime=data.runtime;
    if(!item.overview&&data.overview)item.overview=data.overview;
    if(!item.poster&&data.poster)item.poster=data.poster;
+   if(data.tmdbRating!==undefined)item.tmdbRating=data.tmdbRating;
    item.tmdbId=data.id;
    item.tmdbMatchedTitle=data.matchTitle;
    if(!data.matchedExactly)approx++;
