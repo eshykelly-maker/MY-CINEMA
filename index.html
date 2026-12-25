@@ -31,7 +31,35 @@ let view='all',editing=null;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){localStorage.setItem('mycinema-v2',JSON.stringify(db))}
 function toast(t){let el=$('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
-function stats(){$('#heroTotal').textContent=db.length;$('#heroFav').textContent=db.filter(x=>x.favorite).length;$('#nMovies').textContent=db.filter(x=>x.type==='movie').length;$('#nSeries').textContent=db.filter(x=>x.type==='series').length;$('#nFav').textContent=db.filter(x=>x.favorite).length;$('#nRated').textContent=db.filter(x=>x.rating).length}
+function stats(){$('#heroTotal').textContent=db.length;$('#heroFav').textContent=db.filter(x=>x.favorite).length;$('#nMovies').textContent=db.filter(x=>x.type==='movie').length;$('#nSeries').textContent=db.filter(x=>x.type==='series').length;$('#nFav').textContent=db.filter(x=>x.favorite).length;$('#nRated').textContent=db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined).length}
+function insights(){
+ const rated=db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined),avg=rated.length?(rated.reduce((n,x)=>n+Number(x.rating),0)/rated.length).toFixed(1):'—';
+ const genres={};db.forEach(x=>(x.genre||'').split(',').map(g=>g.trim()).filter(Boolean).forEach(g=>genres[g]=(genres[g]||0)+1));
+ const top=Object.entries(genres).sort((a,b)=>b[1]-a[1]).slice(0,7),max=top[0]?top[0][1]:1;
+ const watched=db.filter(x=>x.watchedAt).sort((a,b)=>b.watchedAt.localeCompare(a.watchedAt)),reviews=db.filter(x=>(x.review||'').trim()).length;
+ if(view==='stats'){
+  $('#sectionTitle').textContent='Estatísticas da coleção';$('#resultCount').textContent='Seu universo cinematográfico';$('#grid').className='insight-grid';
+  let bars=top.length?top.map(([g,n])=>'<div class="barrow"><span>'+esc(g)+'</span><div class="bartrack"><div class="barfill" style="width:'+Math.round(n/max*100)+'%"></div></div><b>'+n+'</b></div>').join(''):'<p class="muted">Preencha os gêneros pelo TMDB para ver seu perfil.</p>';
+  let ranking=rated.length?rated.slice().sort((a,b)=>Number(b.rating)-Number(a.rating)).slice(0,5).map(x=>'<div class="timeline-row"><span style="color:#d9baff;font-weight:900">'+esc(x.rating)+'/10</span><span>'+esc(x.title)+'</span></div>').join(''):'<p class="muted">Avalie seus títulos para montar este ranking.</p>';
+  $('#grid').innerHTML='<div class="insight-card"><h3>Minha coleção</h3><div class="insight-big">'+db.length+'</div><span class="muted">títulos catalogados</span><p class="muted">'+db.filter(x=>x.type==='movie').length+' filmes · '+db.filter(x=>x.type==='series').length+' séries</p></div>'+
+  '<div class="insight-card"><h3>Média das minhas notas</h3><div class="insight-big">'+avg+'<small style="font-size:14px;color:var(--muted)"> / 10</small></div><span class="muted">'+rated.length+' títulos avaliados</span></div>'+
+  '<div class="insight-card"><h3>Minha coleção especial</h3><div class="insight-big">'+db.filter(x=>x.favorite).length+'</div><span class="muted">favoritos · '+reviews+' comentários escritos</span></div>'+
+  '<div class="insight-card"><h3>Gêneros mais presentes</h3>'+bars+'</div><div class="insight-card"><h3>Mais bem avaliados</h3>'+ranking+'</div>'+
+  '<div class="insight-card"><h3>Registro pessoal</h3><div class="insight-big">'+watched.length+'</div><span class="muted">títulos com data em que você assistiu</span><p class="muted">Adicione a data na ficha para completar sua linha do tempo.</p></div>';
+  return;
+ }
+ if(view==='timeline'){
+  $('#sectionTitle').textContent='Minha linha do tempo';$('#resultCount').textContent=watched.length+' registros';$('#grid').className='insight-grid';
+  let rows=watched.length?watched.map(x=>'<div class="timeline-row"><span class="timeline-date">'+new Date(x.watchedAt+'T12:00:00').toLocaleDateString('pt-BR')+'</span>'+(x.poster?'<img class="timeline-poster" src="'+esc(x.poster)+'" alt="">':'<div class="timeline-poster"></div>')+'<div><b>'+esc(x.title)+'</b><div class="muted">'+(x.type==='movie'?'Filme':'Série')+' · '+esc(x.year||'Ano não informado')+(x.rating!==''?' · Sua nota: '+esc(x.rating)+'/10':'')+'</div></div></div>').join(''):'<p class="muted">Sua linha do tempo começa quando você adicionar a data em que assistiu a cada título. Abra uma ficha e informe a data.</p>';
+  $('#grid').innerHTML='<div class="insight-card" style="grid-column:1/-1"><h3>Histórias que fizeram parte da minha jornada</h3>'+rows+'</div>';return;
+ }
+ if(view==='achievements'){
+  const favs=db.filter(x=>x.favorite).length;
+  const achievements=[['🎬','Primeira sessão','Adicione seu primeiro título.',db.length>=1],['🍿','Maratona de histórias','Cadastre 50 títulos.',db.length>=50],['🎞️','Cinéfila de carteirinha','Cadastre 100 títulos.',db.length>=100],['🏆','Coleção lendária','Cadastre 200 títulos.',db.length>=200],['⭐','Crítica oficial','Avalie 10 títulos.',rated.length>=10],['💜','Coração roxo','Marque 10 favoritos.',favs>=10],['✍️','Diário de cinema','Escreva 5 comentários.',reviews>=5],['📅','Memórias registradas','Registre 10 datas assistidas.',watched.length>=10]];
+  $('#sectionTitle').textContent='Minhas conquistas';$('#resultCount').textContent=achievements.filter(x=>x[3]).length+' de '+achievements.length+' desbloqueadas';$('#grid').className='insight-grid';
+  $('#grid').innerHTML=achievements.map(x=>'<div class="achievement"><div class="achievement-icon">'+x[0]+'</div><div><b>'+x[1]+' '+(x[3]?'✓':'🔒')+'</b><small>'+x[2]+'</small></div></div>').join('');return;
+ }
+}
 function setGenres(){let old=$('#genre').value,all=[...new Set(db.flatMap(x=>(x.genre||'').split(',').map(v=>v.trim()).filter(Boolean)))].sort();$('#genre').innerHTML='<option value="">Todos os gêneros</option>'+all.map(g=>`<option>${esc(g)}</option>`).join('');$('#genre').value=old}
 function render(){stats();setGenres();let q=$('#q').value.toLocaleLowerCase('pt-BR'),g=$('#genre').value,s=$('#status').value,sort=$('#sort').value;
 let arr=db.filter(x=>(view==='all'||(view==='favorites'?x.favorite:x.type===view))&&(!q||(x.title+' '+x.genre+' '+x.year).toLocaleLowerCase('pt-BR').includes(q))&&(!g||(x.genre||'').split(',').map(a=>a.trim()).includes(g))&&(!s||x.status===s));
