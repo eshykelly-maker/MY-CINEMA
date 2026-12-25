@@ -1,16 +1,26 @@
-MY CINEMA 2.0
+MY CINEMA 2.1 — integração TMDB
 
-Como usar:
-1. Extraia o ZIP.
-2. Abra index.html no Chrome, Firefox ou Edge.
-3. Clique em qualquer título para editar a ficha.
-4. Para adicionar capas, cole a URL direta de uma imagem no campo "URL da capa".
-5. Use "Exportar backup" para guardar suas alterações em um arquivo JSON.
-6. Para recuperar seus dados, use "Importar backup".
+ESTRUTURA
+- index.html: site do catálogo.
+- api/tmdb.js: função segura da Vercel que consulta o TMDB sem expor o token no navegador.
 
-A versão inclui os 198 títulos recebidos (167 filmes e 31 séries), separados por tipo.
-Os títulos começam com status "Assistido". Os dados editados ficam salvos no armazenamento local
-do navegador/dispositivo. O backup JSON é recomendado para preservar e transferir as alterações.
+CONFIGURAÇÃO NA VERCEL
+1. Abra o projeto MY CINEMA no painel da Vercel.
+2. Vá em Settings > Environment Variables.
+3. Crie a variável TMDB_ACCESS_TOKEN.
+4. Cole o API Read Access Token do TMDB como valor (não coloque aspas).
+5. Marque Production (e Preview, se desejar) e salve como Secret.
+6. Faça um novo Deploy para aplicar a variável.
 
-Nota: pôsteres, sinopses, anos, gêneros e durações não foram preenchidos automaticamente;
-podem ser incluídos individualmente na ficha de cada título.
+ATUALIZAR O GITHUB
+Envie/substitua o index.html na raiz do repositório e envie a pasta api com o arquivo tmdb.js dentro dela. Faça Commit changes. A Vercel fará um novo deploy automaticamente.
+
+PREENCHER O CATÁLOGO
+Depois da publicação e da configuração da variável, abra o site e clique em “Preencher dados pelo TMDB”. O catálogo consulta os 198 títulos e preenche automaticamente, quando houver correspondência, capa, ano, gêneros, duração/temporadas e sinopse. O andamento aparece ao lado do botão. Os dados ficam salvos no armazenamento local do navegador; use “Exportar backup” para guardar uma cópia.
+
+OBSERVAÇÕES
+- Não publique nem envie o token do TMDB no GitHub, no HTML ou em mensagens.
+- O token deve ficar apenas na variável secreta TMDB_ACCESS_TOKEN da Vercel.
+- O projeto mantém os títulos originais do catálogo. Alguns resultados podem exigir conferência se o nome tiver tradução alternativa ou houver títulos homônimos.
+- O MY CINEMA usa a API e imagens do TMDB, mas não é endossado nem certificado pelo TMDB.
+- Para uso em outro computador/navegador, importe o backup JSON exportado do catálogo.
