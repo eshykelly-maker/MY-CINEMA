@@ -48,6 +48,13 @@ footer{padding:25px;text-align:center;color:var(--muted);font-size:11px;border-t
 .watched-label input{display:block;margin-top:5px;background:#090610;color:white;border:1px solid var(--line);border-radius:8px;padding:9px}
 .review-saved{font-size:11px;color:#c4b5d8;margin-top:10px}
 @media(max-width:700px){.detail-cinema{grid-template-columns:minmax(0,125px) minmax(0,1fr);gap:14px}.detailposter-large{max-height:230px;position:relative;top:auto}.detailbody h2{font-size:24px}.letterboxd-rating .stars{gap:3px}.letterboxd-rating .starbtn{font-size:16px;padding:6px}.review-editor{grid-column:1/-1}.review-actions{align-items:stretch}.watched-label{width:100%}}
+
+/* Cores semânticas: estrelas douradas e favoritos vermelhos */
+.starbtn{color:#806b39;border-color:#806b39;background:#17120a}
+.starbtn.active,.letterboxd-rating .starbtn.active{color:#ffd43b;border-color:#ffd43b;background:#382b08;text-shadow:0 0 10px #ffd43b66}
+.letterboxd-rating .starbtn{color:#8b7540;border-color:#6b572b;background:#17120a}
+.heart{color:#ff5268}
+.heart[aria-pressed="true"],.heart:active{color:#ff304f}
 </style></head><body>
 <header><div class="brand">MY <em>CINEMA</em></div><nav class="nav"><button class="active" data-view="all">Início</button><button data-view="movie">Filmes</button><button data-view="series">Séries</button><button data-view="favorites">Favoritos</button><button data-view="stats">Estatísticas</button><button data-view="timeline">Linha do tempo</button><button data-view="achievements">Conquistas</button></nav></header>
 <main>
@@ -107,7 +114,7 @@ function render(){paintHeroWall();if(['stats','timeline','achievements'].include
 let arr=db.filter(x=>(view==='all'||(view==='favorites'?x.favorite:x.type===view))&&(!q||(x.title+' '+x.genre+' '+x.year).toLocaleLowerCase('pt-BR').includes(q))&&(!g||(x.genre||'').split(',').map(a=>a.trim()).includes(g))&&(!s||x.status===s));
 arr.sort((a,b)=>sort==='za'?b.title.localeCompare(a.title,'pt-BR'):sort==='year'?(Number(b.year)||0)-(Number(a.year)||0):sort==='rating'?(Number(b.rating)||0)-(Number(a.rating)||0):a.title.localeCompare(b.title,'pt-BR'));
 $('#sectionTitle').textContent=({all:'Meu catálogo',movie:'Meus filmes',series:'Minhas séries',favorites:'Meus favoritos'})[view];$('#resultCount').textContent=arr.length+' títulos';
-$('#grid').innerHTML=arr.length?arr.map(x=>`<article class="card" data-id="${esc(x.id)}"><div class="poster">${x.poster?`<img src="${esc(x.poster)}" alt="Capa de ${esc(x.title)}" onerror="this.style.display='none'">`:''}<span class="pill">${x.type==='movie'?'FILME':'SÉRIE'}</span><button class="heart" data-heart="${esc(x.id)}">${x.favorite?'♥':'♡'}</button><div class="fallback">${esc(x.title)}</div></div><div class="cardname">${esc(x.title)}</div><div class="cardmeta">${esc(x.year||'Ano não informado')}${x.genre?' · '+esc(x.genre.split(',')[0]):''}${x.rating?' · ★ '+esc(x.rating):''}</div></article>`).join(''):'<div class="empty">Não encontramos títulos com esses filtros.</div>'}
+$('#grid').innerHTML=arr.length?arr.map(x=>`<article class="card" data-id="${esc(x.id)}"><div class="poster">${x.poster?`<img src="${esc(x.poster)}" alt="Capa de ${esc(x.title)}" onerror="this.style.display='none'">`:''}<span class="pill">${x.type==='movie'?'FILME':'SÉRIE'}</span><button class="heart" data-heart="${esc(x.id)}" aria-pressed="${x.favorite?'true':'false'}" title="${x.favorite?'Remover dos favoritos':'Adicionar aos favoritos'}">${x.favorite?'♥':'♡'}</button><div class="fallback">${esc(x.title)}</div></div><div class="cardname">${esc(x.title)}</div><div class="cardmeta">${esc(x.year||'Ano não informado')}${x.genre?' · '+esc(x.genre.split(',')[0]):''}${x.rating?' · ★ '+esc(x.rating):''}</div></article>`).join(''):'<div class="empty">Não encontramos títulos com esses filtros.</div>'}
 function openDetail(id){
  let x=db.find(a=>a.id===id);if(!x)return;
  const score=Number(x.rating)||0;
