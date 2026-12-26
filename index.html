@@ -100,13 +100,13 @@ footer{padding:25px;text-align:center;color:var(--muted);font-size:11px;border-t
 .chart-empty{font-size:12px;color:#a99bb6;padding:18px 0;text-align:center}
 @media(max-width:760px){.stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-dashboard{gap:10px}.chart-panel{padding:14px}.collection-visual{gap:18px}.donut{width:125px;height:125px}.donut>div{width:87px;height:87px}.chart-bar-row{grid-template-columns:75px minmax(0,1fr) 24px}}
 @media(max-width:520px){.stats-dashboard{grid-template-columns:1fr}.stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-collection{grid-column:auto}.collection-visual{justify-content:space-evenly}}
-</style></head><body>
+.fav-tabs{display:flex;gap:8px;margin:-7px 0 18px}.fav-tabs[hidden]{display:none}.fav-tabs button{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:9px 14px;border-radius:20px;font-size:12px}.fav-tabs button.active{background:var(--surface2);border-color:var(--gold);color:#fff}.rewatch{position:absolute;z-index:3;right:8px;top:46px;background:#080a10d9;color:#d9b8f5;border:1px solid #a879ca66;border-radius:50%;width:31px;height:31px;font-size:17px;font-weight:800}.rewatch[aria-pressed="true"]{background:#48235f;color:#fff;border-color:#d5a2ff;box-shadow:0 0 12px #c084fc55}</style></head><body>
 <header><div class="brand">MY <em>CINEMA</em></div><nav class="nav"><button class="active" data-view="all">Início</button><button data-view="movie">Filmes</button><button data-view="series">Séries</button><button data-view="favorites">Favoritos</button><button data-view="stats">Estatísticas</button><button data-view="timeline">Linha do tempo</button></nav></header>
 <main>
 <section class="hero"><div class="heroWall" id="heroWall" aria-hidden="true"></div><div class="heroIn"><div class="eyebrow">Sua coleção. Suas histórias.</div><h1>Seu cinema,<br>do seu jeito.</h1><p>Um lugar só seu para organizar os filmes e séries que já assistiu. Relembre, descubra e mantenha viva cada história.</p></div></section>
 
 <div class="toolbar"><input class="search" id="q" placeholder="⌕  Buscar por título, gênero ou ano..."><select class="field" id="genre"><option value="">Todos os gêneros</option></select><select class="field" id="status"><option value="">Todos os status</option><option>Assistido</option><option>Assistindo</option><option>Quero rever</option></select><select class="field" id="sort"><option value="az">A–Z</option><option value="za">Z–A</option><option value="year">Mais recentes</option><option value="rating">Melhor nota</option></select><button class="btn ghost" id="clear">Limpar</button></div>
-<div class="heading"><h2 id="sectionTitle">Meu catálogo</h2><span class="muted" id="resultCount">198 títulos</span></div><section class="grid" id="grid"></section>
+<div class="heading"><h2 id="sectionTitle">Meu catálogo</h2><span class="muted" id="resultCount">198 títulos</span></div><div id="favTabs" class="fav-tabs" hidden><button type="button" data-fav-mode="liked">♥ Curtidos</button><button type="button" data-fav-mode="rewatch">↻ Quero rever</button></div><section class="grid" id="grid"></section>
 <div class="heading"><h2>Gerenciar catálogo</h2></div><div class="toolbar"><button class="btn gold" id="syncTmdb">✦ Preencher dados pelo TMDB</button><span class="muted" id="syncStatus" aria-live="polite"></span><button class="btn gold" id="add">＋ Adicionar título</button><button class="btn" id="export">↓ Exportar backup</button><label class="btn" for="importFile">↑ Importar backup</label><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 </main><footer>MY CINEMA · Feito para guardar todas as histórias que você já assistiu.<br>Dados e imagens de filmes e séries: <a href="https://www.themoviedb.org/" target="_blank" rel="noopener" style="color:var(--gold)">TMDB</a>. Este produto utiliza a API do TMDB, mas não é endossado nem certificado pelo TMDB.</footer>
 <div class="modal" id="modal"><div class="dialog"><button class="x" id="close">×</button><div id="content"></div></div></div><div class="toast" id="toast"></div>
@@ -117,7 +117,7 @@ db=db.map(x=>({...x,status:x.status||'Assistido',favorite:!!x.favorite,rating:x.
 /* Migração segura: acrescenta novos títulos do seed sem sobrescrever dados locais. */
 seed.forEach(item=>{if(!db.some(saved=>saved.id===item.id))db.push({...item})});
 localStorage.setItem('mycinema-v2',JSON.stringify(db));
-let view='all',editing=null;
+let view='all',editing=null,favMode='liked';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){localStorage.setItem('mycinema-v2',JSON.stringify(db))}
 function paintHeroWall(){
@@ -171,10 +171,10 @@ function insights(){
 }
 function setGenres(){let old=$('#genre').value,all=[...new Set(db.flatMap(x=>(x.genre||'').split(',').map(v=>v.trim()).filter(Boolean)))].sort();$('#genre').innerHTML='<option value="">Todos os gêneros</option>'+all.map(g=>`<option>${esc(g)}</option>`).join('');$('#genre').value=old}
 function render(){paintHeroWall();if(['stats','timeline'].includes(view)){stats();insights();return}$('#grid').className='grid';stats();setGenres();let q=$('#q').value.toLocaleLowerCase('pt-BR'),g=$('#genre').value,s=$('#status').value,sort=$('#sort').value;
-let arr=db.filter(x=>(view==='all'||(view==='favorites'?x.favorite:x.type===view))&&(!q||(x.title+' '+x.genre+' '+x.year).toLocaleLowerCase('pt-BR').includes(q))&&(!g||(x.genre||'').split(',').map(a=>a.trim()).includes(g))&&(!s||x.status===s));
+let arr=db.filter(x=>(view==='all'||(view==='favorites'?(favMode==='liked'?x.favorite:!!x.rewatch):x.type===view))&&(!q||(x.title+' '+x.genre+' '+x.year).toLocaleLowerCase('pt-BR').includes(q))&&(!g||(x.genre||'').split(',').map(a=>a.trim()).includes(g))&&(!s||x.status===s));
 arr.sort((a,b)=>sort==='za'?b.title.localeCompare(a.title,'pt-BR'):sort==='year'?(Number(b.year)||0)-(Number(a.year)||0):sort==='rating'?(Number(b.rating)||0)-(Number(a.rating)||0):a.title.localeCompare(b.title,'pt-BR'));
-$('#sectionTitle').textContent=({all:'Meu catálogo',movie:'Meus filmes',series:'Minhas séries',favorites:'Meus favoritos'})[view];$('#resultCount').textContent=arr.length+' títulos';
-$('#grid').innerHTML=arr.length?arr.map(x=>`<article class="card" data-id="${esc(x.id)}"><div class="poster">${x.poster?`<img src="${esc(x.poster)}" alt="Capa de ${esc(x.title)}" onerror="this.style.display='none'">`:''}<span class="pill">${x.type==='movie'?'FILME':'SÉRIE'}</span><button class="heart" data-heart="${esc(x.id)}" aria-pressed="${x.favorite?'true':'false'}" title="${x.favorite?'Remover dos favoritos':'Adicionar aos favoritos'}">${x.favorite?'♥':'♡'}</button><div class="fallback">${esc(x.title)}</div></div><div class="cardname">${esc(x.title)}</div><div class="cardmeta">${esc(x.year||'Ano não informado')}${x.genre?' · '+esc(x.genre.split(',')[0]):''}${x.rating?' · ★ '+esc(x.rating):''}</div></article>`).join(''):'<div class="empty">Não encontramos títulos com esses filtros.</div>'}
+$('#sectionTitle').textContent=({all:'Meu catálogo',movie:'Meus filmes',series:'Minhas séries',favorites:'Minha seleção'})[view];$('#resultCount').textContent=arr.length+' títulos';const favTabs=$('#favTabs');favTabs.hidden=view!=='favorites';if(view==='favorites'){favTabs.innerHTML='<button type="button" data-fav-mode="liked" class="'+(favMode==='liked'?'active':'')+'">♥ Curtidos ('+db.filter(x=>x.favorite).length+')</button><button type="button" data-fav-mode="rewatch" class="'+(favMode==='rewatch'?'active':'')+'">↻ Quero rever ('+db.filter(x=>x.rewatch).length+')</button>'; }
+$('#grid').innerHTML=arr.length?arr.map(x=>`<article class="card" data-id="${esc(x.id)}"><div class="poster">${x.poster?`<img src="${esc(x.poster)}" alt="Capa de ${esc(x.title)}" onerror="this.style.display='none'">`:''}<span class="pill">${x.type==='movie'?'FILME':'SÉRIE'}</span><button class="heart" data-heart="${esc(x.id)}" aria-pressed="${x.favorite?'true':'false'}" title="${x.favorite?'Remover dos favoritos':'Adicionar aos favoritos'}">${x.favorite?'♥':'♡'}</button><button class="rewatch" data-rewatch="${esc(x.id)}" aria-pressed="${x.rewatch?'true':'false'}" title="${x.rewatch?'Remover de Quero rever':'Marcar para rever depois'}">${x.rewatch?'↻':'＋'}</button><div class="fallback">${esc(x.title)}</div></div><div class="cardname">${esc(x.title)}</div><div class="cardmeta">${esc(x.year||'Ano não informado')}${x.genre?' · '+esc(x.genre.split(',')[0]):''}${x.rating?' · ★ '+esc(x.rating):''}</div></article>`).join(''):'<div class="empty">Não encontramos títulos com esses filtros.</div>'}
 function openDetail(id){
  let x=db.find(a=>a.id===id);if(!x)return;
  const score=Number(x.rating)||0;
@@ -196,14 +196,14 @@ function openDetail(id){
     <div class="review-actions"><label class="watched-label">Data em que assisti <input id="detailWatchedAt" type="date" value="${esc(x.watchedAt||'')}"></label><button class="btn gold" id="saveReview">Salvar avaliação</button></div>
     <div id="reviewSaved" class="review-saved">${x.review?'Sua resenha está salva neste título.':'Sua resenha ainda não foi escrita.'}</div>
    </section>
-   <div class="actions"><button class="btn gold" id="editDetail">Editar ficha</button><button class="btn" id="closeDetail">Voltar ao catálogo</button></div>
+   <div class="actions"><button class="btn ${x.favorite?'gold':''}" id="toggleFavorite">${x.favorite?'♥ Nos favoritos':'♡ Adicionar aos favoritos'}</button><button class="btn ${x.rewatch?'gold':''}" id="toggleRewatch">${x.rewatch?'↻ Na lista Quero rever':'＋ Marcar para rever'}</button><button class="btn gold" id="editDetail">Editar ficha</button><button class="btn" id="closeDetail">Voltar ao catálogo</button></div>
   </div>
  </div>`;
  $('#modal').classList.add('show');
  $('#content').querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{x.rating=String(Number(b.dataset.rate));persist();openDetail(id);render()});
  $('#clearRating').onclick=()=>{x.rating='';persist();openDetail(id);render()};
  $('#saveReview').onclick=()=>{x.review=$('#detailReview').value.trim();x.watchedAt=$('#detailWatchedAt').value;persist();$('#reviewSaved').textContent='Resenha e data salvas!';render();toast('Sua avaliação foi salva!')};
- $('#editDetail').onclick=()=>openEditor(id);
+ $('#toggleFavorite').onclick=()=>{x.favorite=!x.favorite;persist();openDetail(id);render()};$('#toggleRewatch').onclick=()=>{x.rewatch=!x.rewatch;persist();openDetail(id);render();toast(x.rewatch?'Adicionado à lista Quero rever!':'Removido da lista Quero rever.')};$('#editDetail').onclick=()=>openEditor(id);
  $('#closeDetail').onclick=()=>$('#modal').classList.remove('show');
 }
 function openEditor(id){editing=id;let x=id?db.find(a=>a.id===id):{title:'',type:'movie',status:'Assistido',year:'',genre:'',runtime:'',poster:'',overview:'',rating:'',favorite:false,review:'',watchedAt:'',tmdbRating:''};
@@ -220,8 +220,8 @@ $('#save').onclick=()=>{let title=$('#eTitle').value.trim();if(!title){toast('In
 $('#cancel').onclick=()=>$('#modal').classList.remove('show');
 if(id)$('#delete').onclick=()=>{if(confirm('Excluir este título do catálogo?')){db=db.filter(a=>a.id!==id);persist();$('#modal').classList.remove('show');render();toast('Título removido.')}};
 }
-$('#grid').addEventListener('click',e=>{let h=e.target.closest('[data-heart]');if(h){e.stopPropagation();let x=db.find(a=>a.id===h.dataset.heart);x.favorite=!x.favorite;persist();render();return}let c=e.target.closest('[data-id]');if(c)openDetail(c.dataset.id)});
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(n=>n.classList.toggle('active',n===b));render()});
+$('#grid').addEventListener('click',e=>{let h=e.target.closest('[data-heart]');if(h){e.stopPropagation();let x=db.find(a=>a.id===h.dataset.heart);x.favorite=!x.favorite;persist();render();return}let w=e.target.closest('[data-rewatch]');if(w){e.stopPropagation();let x=db.find(a=>a.id===w.dataset.rewatch);x.rewatch=!x.rewatch;persist();render();toast(x.rewatch?'Adicionado à lista Quero rever!':'Removido da lista Quero rever.');return}let c=e.target.closest('[data-id]');if(c)openDetail(c.dataset.id)});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(n=>n.classList.toggle('active',n===b));render()});$('#favTabs').addEventListener('click',e=>{const b=e.target.closest('[data-fav-mode]');if(!b)return;favMode=b.dataset.favMode;render()});
 ['q','genre','status','sort'].forEach(id=>$('#'+id).addEventListener(id==='q'?'input':'change',render));
 $('#clear').onclick=()=>{$('#q').value='';$('#genre').value='';$('#status').value='';$('#sort').value='az';render()};
 $('#add').onclick=()=>openEditor(null);$('#close').onclick=()=>$('#modal').classList.remove('show');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};
