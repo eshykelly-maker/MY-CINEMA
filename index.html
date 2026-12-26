@@ -128,7 +128,7 @@ function paintHeroWall(){
  wall.innerHTML='<div class="heroTrack">'+loop+'</div><div class="heroTrack reverse">'+loop+'</div>';
 }
 function toast(t){let el=$('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
-function stats(){$('#heroTotal').textContent=db.length;$('#heroFav').textContent=db.filter(x=>x.favorite).length;$('#nMovies').textContent=db.filter(x=>x.type==='movie').length;$('#nSeries').textContent=db.filter(x=>x.type==='series').length;$('#nFav').textContent=db.filter(x=>x.favorite).length;$('#nRated').textContent=db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined).length}
+function stats(){const values={heroTotal:db.length,heroFav:db.filter(x=>x.favorite).length,nMovies:db.filter(x=>x.type==='movie').length,nSeries:db.filter(x=>x.type==='series').length,nFav:db.filter(x=>x.favorite).length,nRated:db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined).length};Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value})}
 function insights(){
  const rated=db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined&&Number.isFinite(Number(x.rating))),avg=rated.length?(rated.reduce((n,x)=>n+Number(x.rating),0)/rated.length).toFixed(1):'—';
  const movies=db.filter(x=>x.type==='movie').length,series=db.filter(x=>x.type==='series').length,favs=db.filter(x=>x.favorite).length;
