@@ -13,10 +13,25 @@ main{max-width:1500px;margin:auto;padding:26px 4.5vw 70px}.hero{position:relativ
 footer{padding:25px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{width:min(800px,100%);max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}.x{position:absolute;right:14px;top:12px;background:var(--surface2);border:0;color:white;border-radius:50%;width:34px;height:34px;font-size:20px}.detail{display:grid;grid-template-columns:170px 1fr;gap:22px}.detailposter{aspect-ratio:2/3;background:var(--surface2);border-radius:11px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:12px}.detailposter img{width:100%;height:100%;object-fit:cover}.detail h2{margin:7px 0}.detail p{color:var(--muted);line-height:1.55}.detailmeta{color:var(--muted);font-size:13px;margin:8px 0 14px}.ratingbox{margin:20px 0;padding:16px;background:var(--surface2);border:1px solid var(--line);border-radius:13px}.ratingbox h3{font-size:14px;margin:0 0 10px}.stars{display:flex;flex-wrap:wrap;gap:5px}.starbtn{background:#0a1d2b;border:1px solid #31546a;color:#7894a6;border-radius:8px;padding:8px 10px;font-size:16px}.starbtn.active{color:#c084fc;border-color:#c084fc;background:#06364a}.ratingvalue{font-size:13px;color:var(--muted);margin-top:9px}.ratingvalue strong{color:#fff;font-size:18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.formgrid label{font-size:11px;color:var(--muted)}.formgrid input,.formgrid textarea,.formgrid select{display:block;width:100%;margin-top:5px;background:#090c14;border:1px solid var(--line);border-radius:8px;padding:10px;color:white}.formgrid textarea{min-height:76px;resize:vertical}.wide{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#252c3c;color:white;border:1px solid #ffffff25;padding:12px 17px;border-radius:12px;z-index:20;display:none}
 @media(max-width:700px){header{padding:0 3vw;height:auto;min-height:65px}.brand{font-size:16px}.nav button{font-size:11px;padding:9px 7px}main{padding:17px 4vw 50px}.hero{padding:25px;min-height:260px}.statbar{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.detail{grid-template-columns:105px 1fr;gap:13px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+.brand{font-family:'Bebas Neue',Impact,sans-serif;font-size:29px;font-weight:400;letter-spacing:3.5px}
+.hero{isolation:isolate;min-height:390px;padding:48px;align-items:center;background:#090610;border-color:#6d28d966}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090610 0%,#090610f2 30%,#090610a8 58%,#09061055 100%),linear-gradient(0deg,#090610aa,transparent 65%);pointer-events:none}
+.hero:after{display:none}
+.heroWall{position:absolute;inset:-35px -20px;z-index:-2;display:flex;flex-direction:column;justify-content:center;gap:13px;overflow:hidden;opacity:.88;transform:rotate(-5deg) scale(1.16);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.heroTrack{display:flex;gap:13px;width:max-content;animation:cinemaScroll 70s linear infinite}
+.heroTrack.reverse{animation-direction:reverse;animation-duration:82s}
+.heroPoster{width:145px;height:218px;flex:none;border-radius:10px;overflow:hidden;background:linear-gradient(145deg,#38204b,#100b18);border:1px solid #c084fc55;box-shadow:0 12px 30px #0009}
+.heroPoster img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes cinemaScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.heroIn{max-width:650px;padding:26px 28px;border-radius:18px;background:linear-gradient(100deg,#0b0615eF,#0b0615b8 78%,transparent);backdrop-filter:blur(2px)}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-1.8px}
+@media(max-width:700px){.hero{min-height:330px;padding:20px}.heroIn{padding:18px 15px}.heroPoster{width:105px;height:158px}.brand{font-size:24px}}
 </style></head><body>
 <header><div class="brand">MY <em>CINEMA</em></div><nav class="nav"><button class="active" data-view="all">Início</button><button data-view="movie">Filmes</button><button data-view="series">Séries</button><button data-view="favorites">Favoritos</button><button data-view="stats">Estatísticas</button><button data-view="timeline">Linha do tempo</button><button data-view="achievements">Conquistas</button></nav></header>
 <main>
-<section class="hero"><div class="heroIn"><div class="eyebrow">Sua coleção. Suas histórias.</div><h1>Seu cinema,<br>do seu jeito.</h1><p>Um lugar só seu para organizar os filmes e séries que já assistiu. Relembre, descubra e mantenha viva cada história.</p><div class="stats"><div class="stat"><strong id="heroTotal">198</strong> títulos catalogados</div><div class="stat"><strong id="heroFav">0</strong> favoritos</div></div></div></section>
+<section class="hero"><div class="heroWall" id="heroWall" aria-hidden="true"></div><div class="heroIn"><div class="eyebrow">Sua coleção. Suas histórias.</div><h1>Seu cinema,<br>do seu jeito.</h1><p>Um lugar só seu para organizar os filmes e séries que já assistiu. Relembre, descubra e mantenha viva cada história.</p><div class="stats"><div class="stat"><strong id="heroTotal">198</strong> títulos catalogados</div><div class="stat"><strong id="heroFav">0</strong> favoritos</div></div></div></section>
 <section class="statbar"><div class="statbox"><b id="nMovies">167</b><span>Filmes</span></div><div class="statbox"><b id="nSeries">31</b><span>Séries</span></div><div class="statbox"><b id="nFav">0</b><span>Favoritos</span></div><div class="statbox"><b id="nRated">0</b><span>Com nota</span></div></section>
 <div class="toolbar"><input class="search" id="q" placeholder="⌕  Buscar por título, gênero ou ano..."><select class="field" id="genre"><option value="">Todos os gêneros</option></select><select class="field" id="status"><option value="">Todos os status</option><option>Assistido</option><option>Assistindo</option><option>Quero rever</option></select><select class="field" id="sort"><option value="az">A–Z</option><option value="za">Z–A</option><option value="year">Mais recentes</option><option value="rating">Melhor nota</option></select><button class="btn ghost" id="clear">Limpar</button></div>
 <div class="heading"><h2 id="sectionTitle">Meu catálogo</h2><span class="muted" id="resultCount">198 títulos</span></div><section class="grid" id="grid"></section>
@@ -30,6 +45,13 @@ db=db.map(x=>({...x,status:x.status||'Assistido',favorite:!!x.favorite,rating:x.
 let view='all',editing=null;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){localStorage.setItem('mycinema-v2',JSON.stringify(db))}
+function paintHeroWall(){
+ const wall=$('#heroWall');if(!wall)return;
+ const posters=db.filter(x=>x.poster).map(x=>'<div class="heroPoster"><img src="'+esc(x.poster)+'" alt="" loading="lazy"></div>');
+ if(!posters.length){wall.innerHTML='';return}
+ const row=posters.join(''),loop=row+row;
+ wall.innerHTML='<div class="heroTrack">'+loop+'</div><div class="heroTrack reverse">'+loop+'</div>';
+}
 function toast(t){let el=$('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
 function stats(){$('#heroTotal').textContent=db.length;$('#heroFav').textContent=db.filter(x=>x.favorite).length;$('#nMovies').textContent=db.filter(x=>x.type==='movie').length;$('#nSeries').textContent=db.filter(x=>x.type==='series').length;$('#nFav').textContent=db.filter(x=>x.favorite).length;$('#nRated').textContent=db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined).length}
 function insights(){
@@ -61,7 +83,7 @@ function insights(){
  }
 }
 function setGenres(){let old=$('#genre').value,all=[...new Set(db.flatMap(x=>(x.genre||'').split(',').map(v=>v.trim()).filter(Boolean)))].sort();$('#genre').innerHTML='<option value="">Todos os gêneros</option>'+all.map(g=>`<option>${esc(g)}</option>`).join('');$('#genre').value=old}
-function render(){if(['stats','timeline','achievements'].includes(view)){stats();insights();return}$('#grid').className='grid';stats();setGenres();let q=$('#q').value.toLocaleLowerCase('pt-BR'),g=$('#genre').value,s=$('#status').value,sort=$('#sort').value;
+function render(){paintHeroWall();if(['stats','timeline','achievements'].includes(view)){stats();insights();return}$('#grid').className='grid';stats();setGenres();let q=$('#q').value.toLocaleLowerCase('pt-BR'),g=$('#genre').value,s=$('#status').value,sort=$('#sort').value;
 let arr=db.filter(x=>(view==='all'||(view==='favorites'?x.favorite:x.type===view))&&(!q||(x.title+' '+x.genre+' '+x.year).toLocaleLowerCase('pt-BR').includes(q))&&(!g||(x.genre||'').split(',').map(a=>a.trim()).includes(g))&&(!s||x.status===s));
 arr.sort((a,b)=>sort==='za'?b.title.localeCompare(a.title,'pt-BR'):sort==='year'?(Number(b.year)||0)-(Number(a.year)||0):sort==='rating'?(Number(b.rating)||0)-(Number(a.rating)||0):a.title.localeCompare(b.title,'pt-BR'));
 $('#sectionTitle').textContent=({all:'Meu catálogo',movie:'Meus filmes',series:'Minhas séries',favorites:'Meus favoritos'})[view];$('#resultCount').textContent=arr.length+' títulos';
