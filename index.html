@@ -55,6 +55,51 @@ footer{padding:25px;text-align:center;color:var(--muted);font-size:11px;border-t
 .letterboxd-rating .starbtn{color:#8b7540;border-color:#6b572b;background:#17120a}
 .heart{color:#ff5268}
 .heart[aria-pressed="true"],.heart:active{color:#ff304f}
+
+/* Dashboard visual de estatísticas */
+.stats-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.stats-kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat-tile,.chart-panel{background:linear-gradient(145deg,#1b1227,#100c18);border:1px solid #70458c55;border-radius:17px;padding:18px;min-width:0;box-shadow:0 10px 25px #0002}
+.stat-tile{display:flex;flex-direction:column;gap:7px}
+.stat-icon{font-size:20px;color:#d6a8ff}
+.stat-tile small,.chart-heading small{font-size:9px;letter-spacing:1.5px;color:#b99bcf;font-weight:800}
+.stat-tile strong{font-size:32px;line-height:1.1;color:#fff;font-weight:800}
+.stat-tile strong i{font-size:13px;color:#bca9c9;font-style:normal}
+.stat-tile em{font-size:11px;color:#a99bb6;font-style:normal}
+.chart-panel{padding:20px}
+.chart-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.chart-heading h3{margin:5px 0 0;font-size:17px;color:#fff}
+.chart-heading>span{font-size:10px;color:#c9addd;background:#342044;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.collection-visual{display:flex;align-items:center;justify-content:center;gap:35px;padding:8px 0}
+.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut>div{width:104px;height:104px;background:#170f20;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut b{font-size:28px;color:white}.donut small{font-size:9px;letter-spacing:1.2px;color:#bca9c9}
+.donut-legend{display:grid;gap:13px;min-width:140px}
+.donut-legend p{display:grid;grid-template-columns:12px 1fr auto auto;align-items:center;gap:8px;margin:0;font-size:12px;color:#d8cbe3}
+.donut-legend b{color:#fff}.donut-legend small{color:#a99bb6}
+.legend-dot{width:9px;height:9px;border-radius:50%}.movie-dot{background:#bd79f5}.series-dot{background:#f2bd54}
+.genre-chart{display:grid;gap:13px}
+.chart-bar-row{display:grid;grid-template-columns:90px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:11px;color:#d7c9e3}
+.chart-bar-row>b{text-align:right;color:#fff}
+.chart-bar-track,.rank-track{height:10px;background:#33253e;border-radius:20px;overflow:hidden}
+.chart-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#8c48c5,#d4a2ff)}
+.rating-chart{height:145px;display:flex;align-items:end;justify-content:space-around;gap:8px;padding:5px 3px 0}
+.rating-col{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px;min-width:0}
+.rating-col>b{font-size:10px;color:#d8c4e8}
+.rating-col-track{height:100px;width:100%;max-width:30px;background:#2a1c35;border-radius:7px 7px 3px 3px;display:flex;align-items:end;overflow:hidden}
+.rating-col-track>div{width:100%;background:linear-gradient(0deg,#8c48c5,#d4a2ff);border-radius:7px 7px 0 0}
+.rating-col small{font-size:10px;color:#bca9c9}
+.chart-foot{font-size:10px;color:#9f8eac;margin-top:12px;text-align:center}
+.ranking-chart{display:grid;gap:13px}
+.rank-row{display:grid;grid-template-columns:48px minmax(90px,1fr) minmax(70px,1.2fr);gap:10px;align-items:center;font-size:11px}
+.rank-score{font-weight:900;color:#f4c85c}.rank-title{color:#e6dbea;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-track{height:7px}.rank-track>div{height:100%;background:linear-gradient(90deg,#b47ae1,#f2bd54);border-radius:20px}
+.watch-line{width:100%;height:140px;overflow:visible}
+.chart-axis{stroke:#594467;stroke-width:1}.chart-line{fill:none;stroke:#d3a0ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-dot{fill:#f2bd54;stroke:#1b1227;stroke-width:2}
+.line-labels{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;color:#a99bb6;font-size:9px}
+.chart-empty{font-size:12px;color:#a99bb6;padding:18px 0;text-align:center}
+@media(max-width:760px){.stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-dashboard{gap:10px}.chart-panel{padding:14px}.collection-visual{gap:18px}.donut{width:125px;height:125px}.donut>div{width:87px;height:87px}.chart-bar-row{grid-template-columns:75px minmax(0,1fr) 24px}}
+@media(max-width:520px){.stats-dashboard{grid-template-columns:1fr}.stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-collection{grid-column:auto}.collection-visual{justify-content:space-evenly}}
 </style></head><body>
 <header><div class="brand">MY <em>CINEMA</em></div><nav class="nav"><button class="active" data-view="all">Início</button><button data-view="movie">Filmes</button><button data-view="series">Séries</button><button data-view="favorites">Favoritos</button><button data-view="stats">Estatísticas</button><button data-view="timeline">Linha do tempo</button><button data-view="achievements">Conquistas</button></nav></header>
 <main>
@@ -85,19 +130,35 @@ function paintHeroWall(){
 function toast(t){let el=$('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
 function stats(){$('#heroTotal').textContent=db.length;$('#heroFav').textContent=db.filter(x=>x.favorite).length;$('#nMovies').textContent=db.filter(x=>x.type==='movie').length;$('#nSeries').textContent=db.filter(x=>x.type==='series').length;$('#nFav').textContent=db.filter(x=>x.favorite).length;$('#nRated').textContent=db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined).length}
 function insights(){
- const rated=db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined),avg=rated.length?(rated.reduce((n,x)=>n+Number(x.rating),0)/rated.length).toFixed(1):'—';
+ const rated=db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined&&Number.isFinite(Number(x.rating))),avg=rated.length?(rated.reduce((n,x)=>n+Number(x.rating),0)/rated.length).toFixed(1):'—';
+ const movies=db.filter(x=>x.type==='movie').length,series=db.filter(x=>x.type==='series').length,favs=db.filter(x=>x.favorite).length;
  const genres={};db.forEach(x=>(x.genre||'').split(',').map(g=>g.trim()).filter(Boolean).forEach(g=>genres[g]=(genres[g]||0)+1));
  const top=Object.entries(genres).sort((a,b)=>b[1]-a[1]).slice(0,7),max=top[0]?top[0][1]:1;
- const watched=db.filter(x=>x.watchedAt).sort((a,b)=>b.watchedAt.localeCompare(a.watchedAt)),reviews=db.filter(x=>(x.review||'').trim()).length;
+ const watched=db.filter(x=>x.watchedAt).sort((a,b)=>a.watchedAt.localeCompare(b.watchedAt)),reviews=db.filter(x=>(x.review||'').trim()).length;
  if(view==='stats'){
-  $('#sectionTitle').textContent='Estatísticas da coleção';$('#resultCount').textContent='Seu universo cinematográfico';$('#grid').className='insight-grid';
-  let bars=top.length?top.map(([g,n])=>'<div class="barrow"><span>'+esc(g)+'</span><div class="bartrack"><div class="barfill" style="width:'+Math.round(n/max*100)+'%"></div></div><b>'+n+'</b></div>').join(''):'<p class="muted">Preencha os gêneros pelo TMDB para ver seu perfil.</p>';
-  let ranking=rated.length?rated.slice().sort((a,b)=>Number(b.rating)-Number(a.rating)).slice(0,5).map(x=>'<div class="timeline-row"><span style="color:#d9baff;font-weight:900">'+esc(x.rating)+'/10</span><span>'+esc(x.title)+'</span></div>').join(''):'<p class="muted">Avalie seus títulos para montar este ranking.</p>';
-  $('#grid').innerHTML='<div class="insight-card"><h3>Minha coleção</h3><div class="insight-big">'+db.length+'</div><span class="muted">títulos catalogados</span><p class="muted">'+db.filter(x=>x.type==='movie').length+' filmes · '+db.filter(x=>x.type==='series').length+' séries</p></div>'+
-  '<div class="insight-card"><h3>Média das minhas notas</h3><div class="insight-big">'+avg+'<small style="font-size:14px;color:var(--muted)"> / 10</small></div><span class="muted">'+rated.length+' títulos avaliados</span></div>'+
-  '<div class="insight-card"><h3>Minha coleção especial</h3><div class="insight-big">'+db.filter(x=>x.favorite).length+'</div><span class="muted">favoritos · '+reviews+' comentários escritos</span></div>'+
-  '<div class="insight-card"><h3>Gêneros mais presentes</h3>'+bars+'</div><div class="insight-card"><h3>Mais bem avaliados</h3>'+ranking+'</div>'+
-  '<div class="insight-card"><h3>Registro pessoal</h3><div class="insight-big">'+watched.length+'</div><span class="muted">títulos com data em que você assistiu</span><p class="muted">Adicione a data na ficha para completar sua linha do tempo.</p></div>';
+  $('#sectionTitle').textContent='Estatísticas da coleção';$('#resultCount').textContent='Seu universo cinematográfico';$('#grid').className='insight-grid stats-dashboard';
+  const genreBars=top.length?top.map(([g,n])=>'<div class="chart-bar-row"><span>'+esc(g)+'</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:'+Math.round(n/max*100)+'%"></div></div><b>'+n+'</b></div>').join(''):'<p class="chart-empty">Os gêneros aparecerão aqui quando os dados dos títulos estiverem preenchidos.</p>';
+  const ratingCounts=Array.from({length:10},(_,i)=>rated.filter(x=>Math.round(Number(x.rating))===i+1).length),ratingMax=Math.max(1,...ratingCounts);
+  const ratingBars=ratingCounts.map((n,i)=>'<div class="rating-col"><b>'+n+'</b><div class="rating-col-track"><div style="height:'+Math.max(n?5:0,n/ratingMax*100)+'%"></div></div><small>'+(i+1)+'</small></div>').join('');
+  const ranking=rated.length?rated.slice().sort((a,b)=>Number(b.rating)-Number(a.rating)).slice(0,5).map(x=>'<div class="rank-row"><span class="rank-score">'+Number(x.rating).toLocaleString('pt-BR')+'/10</span><span class="rank-title">'+esc(x.title)+'</span><div class="rank-track"><div style="width:'+Math.max(0,Math.min(100,Number(x.rating)*10))+'%"></div></div></div>').join(''):'<p class="chart-empty">Avalie seus filmes para montar seu ranking pessoal.</p>';
+  const total=Math.max(1,db.length),moviePct=movies/total*100,seriesPct=series/total*100;
+  const monthMap={};watched.forEach(x=>{const k=x.watchedAt.slice(0,7);monthMap[k]=(monthMap[k]||0)+1});
+  const months=Object.entries(monthMap).sort((a,b)=>a[0].localeCompare(b[0])).slice(-8);
+  let timeline='';
+  if(months.length>1){const vals=months.map(x=>x[1]),mx=Math.max(...vals,1),pts=vals.map((v,i)=>(30+i*(340/(vals.length-1)))+','+(112-v/mx*88)).join(' ');timeline='<svg class="watch-line" viewBox="0 0 400 140" role="img" aria-label="Gráfico de títulos assistidos por mês"><line x1="25" y1="112" x2="375" y2="112" class="chart-axis"/><polyline points="'+pts+'" class="chart-line"/>'+vals.map((v,i)=>'<circle cx="'+(30+i*(340/(vals.length-1)))+'" cy="'+(112-v/mx*88)+'" r="4" class="chart-dot"/>').join('')+'</svg><div class="line-labels">'+months.map(x=>'<span>'+new Date(x[0]+'-02T12:00:00').toLocaleDateString('pt-BR',{month:'short',year:'2-digit'})+' · '+x[1]+'</span>').join('')+'</div>'}
+  else timeline='<p class="chart-empty">'+(watched.length?'Adicione mais datas de exibição para formar um gráfico de evolução.':'Registre a data em que assistiu aos títulos para visualizar sua atividade ao longo do tempo.')+'</p>';
+  $('#grid').innerHTML=
+  '<div class="stats-kpis">'+
+   '<div class="stat-tile"><span class="stat-icon">🎬</span><small>COLEÇÃO TOTAL</small><strong>'+db.length+'</strong><em>'+movies+' filmes · '+series+' séries</em></div>'+
+   '<div class="stat-tile"><span class="stat-icon">⭐</span><small>MÉDIA PESSOAL</small><strong>'+avg+'<i>/10</i></strong><em>'+rated.length+' títulos avaliados</em></div>'+
+   '<div class="stat-tile"><span class="stat-icon">♥</span><small>FAVORITOS</small><strong>'+favs+'</strong><em>'+reviews+' resenhas escritas</em></div>'+
+   '<div class="stat-tile"><span class="stat-icon">📅</span><small>DATAS REGISTRADAS</small><strong>'+watched.length+'</strong><em>no seu diário de cinema</em></div>'+
+  '</div>'+
+  '<section class="chart-panel chart-collection"><div class="chart-heading"><div><small>VISÃO GERAL</small><h3>Minha coleção</h3></div><span>'+db.length+' títulos</span></div><div class="collection-visual"><div class="donut" style="background:conic-gradient(#bd79f5 0 '+moviePct+'%,#f2bd54 '+moviePct+'% 100%)"><div><b>'+db.length+'</b><small>TÍTULOS</small></div></div><div class="donut-legend"><p><i class="legend-dot movie-dot"></i><span>Filmes</span><b>'+movies+'</b><small>'+moviePct.toFixed(0)+'%</small></p><p><i class="legend-dot series-dot"></i><span>Séries</span><b>'+series+'</b><small>'+seriesPct.toFixed(0)+'%</small></p></div></div></section>'+
+  '<section class="chart-panel"><div class="chart-heading"><div><small>SEU PERFIL CINEMATOGRÁFICO</small><h3>Gêneros mais presentes</h3></div><span>Top 7</span></div><div class="genre-chart">'+genreBars+'</div></section>'+
+  '<section class="chart-panel"><div class="chart-heading"><div><small>SUAS NOTAS</small><h3>Distribuição das avaliações</h3></div><span>'+rated.length+' avaliações</span></div><div class="rating-chart">'+ratingBars+'</div><div class="chart-foot">Quantidade de títulos por nota (1 a 10)</div></section>'+
+  '<section class="chart-panel"><div class="chart-heading"><div><small>SEU TOP 5</small><h3>Mais bem avaliados</h3></div><span>Nota pessoal</span></div><div class="ranking-chart">'+ranking+'</div></section>'+
+  '<section class="chart-panel"><div class="chart-heading"><div><small>SEU HISTÓRICO</small><h3>Ritmo de filmes assistidos</h3></div><span>'+watched.length+' registros</span></div>'+timeline+'</section>';
   return;
  }
  if(view==='timeline'){
@@ -106,7 +167,6 @@ function insights(){
   $('#grid').innerHTML='<div class="insight-card" style="grid-column:1/-1"><h3>Histórias que fizeram parte da minha jornada</h3>'+rows+'</div>';return;
  }
  if(view==='achievements'){
-  const favs=db.filter(x=>x.favorite).length;
   const achievements=[['🎬','Primeira sessão','Adicione seu primeiro título.',db.length>=1],['🍿','Maratona de histórias','Cadastre 50 títulos.',db.length>=50],['🎞️','Cinéfila de carteirinha','Cadastre 100 títulos.',db.length>=100],['🏆','Coleção lendária','Cadastre 200 títulos.',db.length>=200],['⭐','Crítica oficial','Avalie 10 títulos.',rated.length>=10],['💜','Coração roxo','Marque 10 favoritos.',favs>=10],['✍️','Diário de cinema','Escreva 5 comentários.',reviews>=5],['📅','Memórias registradas','Registre 10 datas assistidas.',watched.length>=10]];
   $('#sectionTitle').textContent='Minhas conquistas';$('#resultCount').textContent=achievements.filter(x=>x[3]).length+' de '+achievements.length+' desbloqueadas';$('#grid').className='insight-grid';
   $('#grid').innerHTML=achievements.map(x=>'<div class="achievement"><div class="achievement-icon">'+x[0]+'</div><div><b>'+x[1]+' '+(x[3]?'✓':'🔒')+'</b><small>'+x[2]+'</small></div></div>').join('');return;
