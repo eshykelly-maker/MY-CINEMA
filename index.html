@@ -144,8 +144,8 @@ seed.forEach(item=>{if(!db.some(saved=>saved.id===item.id))db.push({...item})});
    Mantém capas/metadados mais completos e preserva avaliações, favoritos, resenhas e datas. */
 (()=>{
  const canonicalAliases={
-  'loki temporada 1':'loki',
-  'wandavision temporada 1':'wandavision'
+  'lokitemporada1':'loki',
+  'wandavisiontemporada1':'wandavision'
  };
  const cleanTitle=value=>normTitle(value);
  const groups=new Map();
