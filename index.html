@@ -153,10 +153,10 @@ function paintHeroWall(){
  wall.innerHTML='<div class="heroTrack">'+loop+'</div><div class="heroTrack reverse">'+loop+'</div>';
 }
 function toast(t){let el=$('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
-function stats(){const values={heroTotal:db.length,heroFav:db.filter(x=>x.favorite).length,nMovies:db.filter(x=>x.type==='movie').length,nSeries:db.filter(x=>x.type==='series').length,nFav:db.filter(x=>x.favorite).length,nRated:db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined).length};Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value})}
+function stats(){const values={heroTotal:db.length,heroFav:db.filter(x=>x.favorite).length,nMovies:db.filter(x=>x.type==='movie').length,nSeries:db.filter(x=>x.type==='series').length,nCartoons:db.filter(x=>x.type==='cartoon').length,nSerials:db.filter(x=>x.type==='serial').length,nFav:db.filter(x=>x.favorite).length,nRated:db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined).length};Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value})}
 function insights(){
  const rated=db.filter(x=>x.rating!==''&&x.rating!==null&&x.rating!==undefined&&Number.isFinite(Number(x.rating))),avg=rated.length?(rated.reduce((n,x)=>n+Number(x.rating),0)/rated.length).toFixed(1):'—';
- const movies=db.filter(x=>x.type==='movie').length,series=db.filter(x=>x.type==='series').length,favs=db.filter(x=>x.favorite).length;
+ const movies=db.filter(x=>x.type==='movie').length,series=db.filter(x=>x.type==='series').length,cartoons=db.filter(x=>x.type==='cartoon').length,serials=db.filter(x=>x.type==='serial').length,favs=db.filter(x=>x.favorite).length;
  const genres={};db.forEach(x=>(x.genre||'').split(',').map(g=>g.trim()).filter(Boolean).forEach(g=>genres[g]=(genres[g]||0)+1));
  const top=Object.entries(genres).sort((a,b)=>b[1]-a[1]).slice(0,7),max=top[0]?top[0][1]:1;
  const watched=db.filter(x=>x.watchedAt).sort((a,b)=>a.watchedAt.localeCompare(b.watchedAt)),reviews=db.filter(x=>(x.review||'').trim()).length;
@@ -166,7 +166,7 @@ function insights(){
   const ratingCounts=Array.from({length:10},(_,i)=>rated.filter(x=>Math.round(Number(x.rating))===i+1).length),ratingMax=Math.max(1,...ratingCounts);
   const ratingBars=ratingCounts.map((n,i)=>'<div class="rating-col"><b>'+n+'</b><div class="rating-col-track"><div style="height:'+Math.max(n?5:0,n/ratingMax*100)+'%"></div></div><small>'+(i+1)+'</small></div>').join('');
   const ranking=rated.length?rated.slice().sort((a,b)=>Number(b.rating)-Number(a.rating)).slice(0,5).map(x=>'<div class="rank-row"><span class="rank-score">'+Number(x.rating).toLocaleString('pt-BR')+'/10</span><span class="rank-title">'+esc(x.title)+'</span><div class="rank-track"><div style="width:'+Math.max(0,Math.min(100,Number(x.rating)*10))+'%"></div></div></div>').join(''):'<p class="chart-empty">Avalie seus filmes para montar seu ranking pessoal.</p>';
-  const total=Math.max(1,db.length),moviePct=movies/total*100,seriesPct=series/total*100;
+  const total=Math.max(1,db.length),moviePct=movies/total*100,seriesPct=series/total*100,cartoonPct=cartoons/total*100,serialPct=serials/total*100;
   const monthMap={};watched.forEach(x=>{const k=x.watchedAt.slice(0,7);monthMap[k]=(monthMap[k]||0)+1});
   const months=Object.entries(monthMap).sort((a,b)=>a[0].localeCompare(b[0])).slice(-8);
   let timeline='';
@@ -175,13 +175,13 @@ function insights(){
   $('#grid').innerHTML=
   '<div class="stats-kpis">'+
    '<div class="stat-tile"><span class="stat-icon">🎬</span><small>FILMES</small><strong>'+movies+'</strong><em>na sua coleção</em></div>'+
-   '<div class="stat-tile"><span class="stat-icon">📺</span><small>SÉRIES</small><strong>'+series+'</strong><em>na sua coleção</em></div>'+
+   '<div class="stat-tile"><span class="stat-icon">📺</span><small>SÉRIES</small><strong>'+series+'</strong><em>na sua coleção</em></div>'+\n   '<div class="stat-tile"><span class="stat-icon">🎨</span><small>DESENHOS</small><strong>'+cartoons+'</strong><em>na sua coleção</em></div>'+\n   '<div class="stat-tile"><span class="stat-icon">🍿</span><small>SERIADOS</small><strong>'+serials+'</strong><em>na sua coleção</em></div>'+
    '<div class="stat-tile"><span class="stat-icon">♥</span><small>FAVORITOS</small><strong>'+favs+'</strong><em>títulos marcados</em></div>'+
    '<div class="stat-tile"><span class="stat-icon">⭐</span><small>COM NOTA</small><strong>'+rated.length+'</strong><em>títulos avaliados</em></div>'+
    '<div class="stat-tile"><span class="stat-icon">📊</span><small>MÉDIA PESSOAL</small><strong>'+avg+'<i>/10</i></strong><em>das suas avaliações</em></div>'+
    '<div class="stat-tile"><span class="stat-icon">📅</span><small>DATAS REGISTRADAS</small><strong>'+watched.length+'</strong><em>no seu diário de cinema</em></div>'+
   '</div>'+
-  '<section class="chart-panel chart-collection"><div class="chart-heading"><div><small>VISÃO GERAL</small><h3>Minha coleção</h3></div><span>'+db.length+' títulos</span></div><div class="collection-visual"><div class="donut" style="background:conic-gradient(#bd79f5 0 '+moviePct+'%,#f2bd54 '+moviePct+'% 100%)"><div><b>'+db.length+'</b><small>TÍTULOS</small></div></div><div class="donut-legend"><p><i class="legend-dot movie-dot"></i><span>Filmes</span><b>'+movies+'</b><small>'+moviePct.toFixed(0)+'%</small></p><p><i class="legend-dot series-dot"></i><span>Séries</span><b>'+series+'</b><small>'+seriesPct.toFixed(0)+'%</small></p></div></div></section>'+
+  '<section class="chart-panel chart-collection"><div class="chart-heading"><div><small>VISÃO GERAL</small><h3>Minha coleção</h3></div><span>'+db.length+' títulos</span></div><div class="collection-visual"><div class="donut" style="background:conic-gradient(#bd79f5 0 '+moviePct+'%,#f2bd54 '+moviePct+'% '+(moviePct+seriesPct)+'%,#5cc8b0 '+(moviePct+seriesPct)+'% '+(moviePct+seriesPct+cartoonPct)+'%,#ef8b9a '+(moviePct+seriesPct+cartoonPct)+'% 100%)"><div><b>'+db.length+'</b><small>TÍTULOS</small></div></div><div class="donut-legend"><p><i class="legend-dot movie-dot"></i><span>Filmes</span><b>'+movies+'</b><small>'+moviePct.toFixed(0)+'%</small></p><p><i class="legend-dot series-dot"></i><span>Séries</span><b>'+series+'</b><small>'+seriesPct.toFixed(0)+'%</small></p><p><i class="legend-dot" style="background:#5cc8b0"></i><span>Desenhos</span><b>'+cartoons+'</b><small>'+cartoonPct.toFixed(0)+'%</small></p><p><i class="legend-dot" style="background:#ef8b9a"></i><span>Seriados</span><b>'+serials+'</b><small>'+serialPct.toFixed(0)+'%</small></p></div></div></section>'+
   '<section class="chart-panel"><div class="chart-heading"><div><small>SEU PERFIL CINEMATOGRÁFICO</small><h3>Gêneros mais presentes</h3></div><span>Top 7</span></div><div class="genre-chart">'+genreBars+'</div></section>'+
   '<section class="chart-panel"><div class="chart-heading"><div><small>SUAS NOTAS</small><h3>Distribuição das avaliações</h3></div><span>'+rated.length+' avaliações</span></div><div class="rating-chart">'+ratingBars+'</div><div class="chart-foot">Quantidade de títulos por nota (1 a 10)</div></section>'+
   '<section class="chart-panel"><div class="chart-heading"><div><small>SEU TOP 5</small><h3>Mais bem avaliados</h3></div><span>Nota pessoal</span></div><div class="ranking-chart">'+ranking+'</div></section>'+
